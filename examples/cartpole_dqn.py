@@ -1,0 +1,42 @@
+"""Train and test single-network DQN on CartPole-v1."""
+
+import argparse
+
+import gymnasium as gym
+import numpy as np
+import torch
+
+from common import add_common_args, evaluate, make_run_name, positive_int, save_model, train_dqn
+from rl.dqn import DQN
+
+ENV_NAME = "CartPole-v1"
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--episodes", type=positive_int, default=500)
+    parser.add_argument("--warmup-steps", type=positive_int, default=1000,
+                        help="environment steps before the first update")
+    add_common_args(parser)
+    args = parser.parse_args()
+
+    torch.manual_seed(args.seed)
+    np.random.seed(args.seed)
+    torch.set_num_threads(1)        # faster than many threads for networks this small
+    env = gym.make(ENV_NAME)
+    agent = DQN(env.observation_space.shape[0], env.action_space.n)
+    env.close()
+
+    def policy(state):
+        return agent.take_action(state, epsilon=0.0)
+
+    def score():
+        return evaluate(ENV_NAME, policy, args.val_episodes, seed=args.seed + 20_000, verbose=False)
+
+    train_dqn(agent, ENV_NAME, args.episodes, args.seed, score, args.warmup_steps)
+    save_model(agent.state_dict(), make_run_name("cartpole_dqn"))
+    evaluate(ENV_NAME, policy, args.eval_episodes, args.render, seed=args.seed + 10_000)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.ipynb_checkpoints/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Test, lint and coverage artifacts
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Training outputs: models, TensorBoard logs, recordings
+/models/
+/runs/
+*.pt
+*.pth
+*.ckpt
+/videos/
+events.out.tfevents.*
+
+# Editors and tools
+.vscode/
+.idea/
+/.github/modernize/
+*.swp
+
+# macOS
+.DS_Store
+
+# Logs
+*.log

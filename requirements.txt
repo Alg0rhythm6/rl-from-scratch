@@ -1,0 +1,11 @@
+# Developed on Python 3.11. torch, torchrl and tensordict must match each other, so they are
+# held at the tested minor versions; the rest are lower bounds.
+torch~=2.15.0
+torchrl~=0.14.1
+tensordict~=0.14.3
+gymnasium[classic-control,toy-text]>=1.4.0
+numpy>=2.4.6
+tensorboard>=2.21.0
+tqdm>=4.70.1
+matplotlib>=3.11.2      # playground only
+pytest>=8.0             # tests only
