@@ -10,6 +10,7 @@
 
 import numpy as np
 import torch
+import torch.nn as nn
 import torch.nn.functional as F
 from tensordict import TensorDict
 from torchrl.data import (
@@ -18,12 +19,23 @@ from torchrl.data import (
     TensorDictReplayBuffer,
 )
 
-from rl.dqn import QNetwork
+
+class QNetwork(nn.Module):
+    def __init__(self, state_size, action_size, hidden_size=128):
+        super().__init__()
+        self.net = nn.Sequential(
+            nn.Linear(state_size, hidden_size),
+            nn.ReLU(),
+            nn.Linear(hidden_size, 64),
+            nn.ReLU(),
+            nn.Linear(64, action_size),
+        )
+
+    def forward(self, states):
+        return self.net(states)
 
 
 class DoubleDQN:
-    network_class = QNetwork
-
     def __init__(self, state_size, action_size, hidden_size=128, lr=1e-3, gamma=0.99,
                  buffer_size=10_000, batch_size=64, priority=True, alpha=0.6, beta=0.4,
                  eps=1e-6, device="cpu"):
@@ -34,8 +46,8 @@ class DoubleDQN:
         self.priority = priority
         self.initial_beta = beta
 
-        self.q_network = self.network_class(state_size, action_size, hidden_size).to(self.device)
-        self.target_network = self.network_class(state_size, action_size, hidden_size).to(self.device)
+        self.q_network = QNetwork(state_size, action_size, hidden_size).to(self.device)
+        self.target_network = QNetwork(state_size, action_size, hidden_size).to(self.device)
         self.update_target_network()
         self.optimizer = torch.optim.Adam(self.q_network.parameters(), lr=lr)
 

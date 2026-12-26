@@ -1,7 +1,7 @@
 # TRPO: from discrete to continuous actions
 
-Code: [rl/trpo.py](../rl/trpo.py) (algorithm and discrete policy),
-[rl/trpo_continuous.py](../rl/trpo_continuous.py) (Gaussian policy).
+Code: [rl/trpo.py](../rl/trpo.py) (discrete), [rl/trpo_continuous.py](../rl/trpo_continuous.py)
+(continuous). Each file contains the whole algorithm and can be read on its own.
 
 ## One update
 
@@ -34,7 +34,8 @@ Only the action distribution changes:
 | Action | integer | float vector |
 | Greedy action | most likely action | mean |
 
-`TRPOContinuous` therefore only overrides the policy network and the action dtype.
+The two files therefore differ only in the policy network and the dtype of the stored actions. The
+rest is repeated on purpose, so that neither file depends on the other.
 
 ## Vectorised environments
 

@@ -7,11 +7,11 @@
 # Copyright (c) 2026 by Alg0rhythm6. Released under the MIT License.
 
 """
-Trust Region Policy Optimization (TRPO).
+Trust Region Policy Optimization (TRPO) for discrete actions.
 
-GAE advantages, a natural gradient direction from conjugate gradient, and a backtracking line
-search that enforces the KL constraint. Nothing here depends on the kind of action, so
-`TRPOContinuous` only swaps the policy distribution.
+A categorical policy, GAE advantages, a natural gradient direction from conjugate gradient, and a
+backtracking line search that enforces the KL constraint. `trpo_continuous.py` is the continuous
+version.
 """
 
 import copy
@@ -64,15 +64,13 @@ class TRPO:
     without the N dimension works too.
     """
 
-    policy_class = PolicyNetwork
-    action_dtype = torch.int64
     KEYS = ("state", "action", "reward", "next_state", "terminated", "episode_end")
 
     def __init__(self, state_dim, action_dim, hidden_dim=64, kl_constraint=0.01, gamma=0.99,
                  lmbda=0.95, critic_lr=1e-3, critic_epochs=10, cg_iters=10, cg_damping=0.1,
                  backtrack_ratio=0.5, line_search_steps=15, device="cpu"):
         self.device = torch.device(device)
-        self.actor = self.policy_class(state_dim, hidden_dim, action_dim).to(self.device)
+        self.actor = PolicyNetwork(state_dim, hidden_dim, action_dim).to(self.device)
         self.critic = ValueNetwork(state_dim, hidden_dim).to(self.device)
         self.critic_optimizer = torch.optim.Adam(self.critic.parameters(), lr=critic_lr)
 
@@ -117,7 +115,7 @@ class TRPO:
             return torch.as_tensor(np.asarray(self.trajectory[key]), dtype=dtype, device=self.device)
 
         self.states = to_tensor("state")                         # (T, N, state_dim)
-        self.actions = to_tensor("action", self.action_dtype)    # (T, N) or (T, N, action_dim)
+        self.actions = to_tensor("action", torch.int64)          # (T, N)
         self.rewards = to_tensor("reward")                       # (T, N)
         self.next_states = to_tensor("next_state")               # (T, N, state_dim)
         self.terminated = to_tensor("terminated")                # (T, N)
