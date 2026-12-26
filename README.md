@@ -96,3 +96,7 @@ playground/   small experiments
 ## Notes
 
 - [TRPO: from discrete to continuous actions](docs/trpo.md)
+
+## License
+
+[MIT](LICENSE)
