@@ -1,3 +1,11 @@
+# Author: Alg0rhythm6
+# Date: 2026-12-26 00:24:24
+# LastEditors: Alg0rhythm6
+# LastEditTime: 2026-12-26 00:24:24
+# FilePath: /rl-from-scratch/examples/trpo_common.py
+#
+# Copyright (c) 2026 by Alg0rhythm6. Released under the MIT License.
+
 """Training loop shared by the discrete and continuous TRPO examples."""
 
 from collections import deque

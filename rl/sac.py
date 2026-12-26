@@ -1,3 +1,11 @@
+# Author: Alg0rhythm6
+# Date: 2026-12-23 17:02:17
+# LastEditors: Alg0rhythm6
+# LastEditTime: 2026-12-26 00:24:24
+# FilePath: /rl-from-scratch/rl/sac.py
+#
+# Copyright (c) 2026 by Alg0rhythm6. Released under the MIT License.
+
 """Soft Actor-Critic (SAC) with twin critics and automatic temperature tuning."""
 
 import copy

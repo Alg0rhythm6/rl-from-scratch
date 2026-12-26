@@ -1,3 +1,11 @@
+# Author: Alg0rhythm6
+# Date: 2026-12-25 20:04:32
+# LastEditors: Alg0rhythm6
+# LastEditTime: 2026-12-26 00:24:24
+# FilePath: /rl-from-scratch/playground/softplus_plot.py
+#
+# Copyright (c) 2026 by Alg0rhythm6. Released under the MIT License.
+
 from pathlib import Path
 
 import matplotlib.pyplot as plt

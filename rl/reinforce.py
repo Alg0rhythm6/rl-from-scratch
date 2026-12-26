@@ -1,3 +1,11 @@
+# Author: Alg0rhythm6
+# Date: 2026-10-30 14:59:04
+# LastEditors: Alg0rhythm6
+# LastEditTime: 2026-12-26 00:24:24
+# FilePath: /rl-from-scratch/rl/reinforce.py
+#
+# Copyright (c) 2026 by Alg0rhythm6. Released under the MIT License.
+
 """REINFORCE (Monte Carlo policy gradient) for discrete actions."""
 
 import numpy as np

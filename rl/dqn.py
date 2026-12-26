@@ -1,3 +1,11 @@
+# Author: Alg0rhythm6
+# Date: 2026-11-03 18:59:13
+# LastEditors: Alg0rhythm6
+# LastEditTime: 2026-12-26 00:24:24
+# FilePath: /rl-from-scratch/rl/dqn.py
+#
+# Copyright (c) 2026 by Alg0rhythm6. Released under the MIT License.
+
 """Single-network DQN with a hand-written (optionally prioritised) replay buffer."""
 
 import numpy as np

@@ -1,3 +1,11 @@
+# Author: Alg0rhythm6
+# Date: 2026-10-28 15:46:01
+# LastEditors: Alg0rhythm6
+# LastEditTime: 2026-12-26 00:24:24
+# FilePath: /rl-from-scratch/rl/q_learning.py
+#
+# Copyright (c) 2026 by Alg0rhythm6. Released under the MIT License.
+
 """Tabular Q-learning."""
 
 import torch

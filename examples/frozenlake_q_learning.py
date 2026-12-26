@@ -1,3 +1,11 @@
+# Author: Alg0rhythm6
+# Date: 2026-10-24 23:50:39
+# LastEditors: Alg0rhythm6
+# LastEditTime: 2026-12-26 00:24:24
+# FilePath: /rl-from-scratch/examples/frozenlake_q_learning.py
+#
+# Copyright (c) 2026 by Alg0rhythm6. Released under the MIT License.
+
 """Train and test tabular Q-learning on the deterministic 8x8 FrozenLake."""
 
 import argparse

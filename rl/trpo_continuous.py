@@ -1,3 +1,11 @@
+# Author: Alg0rhythm6
+# Date: 2026-12-25 15:39:36
+# LastEditors: Alg0rhythm6
+# LastEditTime: 2026-12-26 00:24:24
+# FilePath: /rl-from-scratch/rl/trpo_continuous.py
+#
+# Copyright (c) 2026 by Alg0rhythm6. Released under the MIT License.
+
 """TRPO for continuous actions: the same algorithm as `TRPO` with a Gaussian policy."""
 
 import torch

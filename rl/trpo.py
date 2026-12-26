@@ -1,3 +1,11 @@
+# Author: Alg0rhythm6
+# Date: 2026-11-06 14:19:37
+# LastEditors: Alg0rhythm6
+# LastEditTime: 2026-12-26 00:24:24
+# FilePath: /rl-from-scratch/rl/trpo.py
+#
+# Copyright (c) 2026 by Alg0rhythm6. Released under the MIT License.
+
 """
 Trust Region Policy Optimization (TRPO).
 

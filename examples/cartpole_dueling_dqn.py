@@ -1,3 +1,11 @@
+# Author: Alg0rhythm6
+# Date: 2026-11-05 14:39:11
+# LastEditors: Alg0rhythm6
+# LastEditTime: 2026-12-26 00:24:24
+# FilePath: /rl-from-scratch/examples/cartpole_dueling_dqn.py
+#
+# Copyright (c) 2026 by Alg0rhythm6. Released under the MIT License.
+
 """Train and test Dueling DQN with prioritised replay on CartPole-v1."""
 
 import argparse

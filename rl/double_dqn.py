@@ -1,3 +1,11 @@
+# Author: Alg0rhythm6
+# Date: 2026-11-03 18:58:35
+# LastEditors: Alg0rhythm6
+# LastEditTime: 2026-12-26 00:24:24
+# FilePath: /rl-from-scratch/rl/double_dqn.py
+#
+# Copyright (c) 2026 by Alg0rhythm6. Released under the MIT License.
+
 """Double DQN with a target network and TorchRL's (prioritised) replay buffer."""
 
 import numpy as np

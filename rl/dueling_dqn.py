@@ -1,3 +1,11 @@
+# Author: Alg0rhythm6
+# Date: 2026-11-03 18:58:47
+# LastEditors: Alg0rhythm6
+# LastEditTime: 2026-12-26 00:24:24
+# FilePath: /rl-from-scratch/rl/dueling_dqn.py
+#
+# Copyright (c) 2026 by Alg0rhythm6. Released under the MIT License.
+
 """Dueling DQN: Double DQN whose network splits Q into state value and action advantage."""
 
 import torch.nn as nn
